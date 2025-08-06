@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio Minimalista | Fiverr</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primaria: #2563eb;
+      --secundaria: #3b82f6;
+      --fundo: #f8fafc;
+      --texto: #1e293b;
+      --card: #ffffff;
+      --borda: #e2e8f0;
+      --destaque: #1d4ed8;
+    }
+    
+    /* === ESTILO BASE === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--fundo);
+      color: var(--texto);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navegação */
+    nav {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 15px 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .menu {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .menu-link {
+      color: var(--texto);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .menu-link:hover, .ativo {
+      color: var(--primaria);
+      background: rgba(37, 99, 235, 0.1);
+    }
+
+    /* Cabeçalho */
+    .cabecalho {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 20px 60px;
+      margin-top: 60px;
+    }
+
+    .foto-perfil {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 30px;
+      border: 1px solid var(--borda);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .foto-perfil:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      color: var(--texto);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .destaque {
+      color: var(--primaria);
+    }
+
+    .cabecalho-sub-titulo {
+      font-size: 1.2rem;
+      color: #64748b;
+      max-width: 600px;
+      margin: 0 auto 30px;
+      line-height: 1.7;
+    }
+
+    .redes-sociais {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .social-link {
+      color: var(--texto);
+      font-size: 1.3rem;
+      transition: all 0.2s ease;
+      opacity: 0.8;
+    }
+
+    .social-link:hover {
+      color: var(--primaria);
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    /* Seções */
+    .secao {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .secao-titulo {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 50px;
+      color: var(--texto);
+      position: relative;
+      font-weight: 600;
+    }
+
+    .secao-titulo::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--primaria);
+      border-radius: 3px;
+    }
+
+    /* Projetos */
+    .projetos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .projeto-card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      border: 1px solid var(--borda);
+    }
+
+    .projeto-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      border-color: rgba(37, 99, 235, 0.3);
+    }
+
+    .projeto-imagem {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .projeto-imagem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.5s ease;
+    }
+
+    .projeto-card:hover .projeto-imagem img {
+      transform: scale(1.05);
+    }
+
+    .projeto-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(37, 99, 235, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .projeto-card:hover .projeto-overlay {
+      opacity: 1;
+    }
+
+    .projeto-link {
+      color: white;
+      font-size: 1.4rem;
+      transition: all 0.2s ease;
+      background: rgba(255, 255, 255, 0.2);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(5px);
+    }
+
+    .projeto-link:hover {
+      transform: scale(1.1);
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .projeto-conteudo {
+      padding: 20px;
+    }
+
+    .projeto-card h3 {
+      font-size: 1.25rem;
+      color: var(--texto);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .projeto-card p {
+      color: #64748b;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Contato */
+    .contato-form {
+      max-width: 500px;
+      margin: 0 auto;
+      background: var(--card);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--borda);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+      background: var(--fundo);
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--primaria);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .btn-enviar {
+      background: var(--primaria);
+      color: white;
+      border: none;
+      padding: 14px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      width: 100%;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1rem;
+    }
+
+    .btn-enviar:hover {
+      background: var(--destaque);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+    }
+
+    /* Rodapé */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: var(--card);
+      color: #64748b;
+      margin-top: auto;
+      border-top: 1px solid var(--borda);
+      font-size: 0.9rem;
+    }
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+      .menu {
+        gap: 10px;
+      }
+      
+      .menu-link {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+      }
+      
+      .foto-perfil {
+        width: 140px;
+        height: 140px;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .cabecalho-sub-titulo {
+        font-size: 1.1rem;
+      }
+      
+      .secao-titulo {
+        font-size: 1.8rem;
+      }
+      
+      .projetos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu {
+        gap: 8px;
+      }
+      
+      .menu-link {
+        padding: 5px 10px;
+        font-size: 0.85rem;
+      }
+      
+      .cabecalho {
+        padding: 80px 20px 40px;
+      }
+      
+      .secao {
+        padding: 60px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navegação -->
+  <nav>
+    <ul class="menu">
+      <li><a href="#inicio" class="menu-link ativo"><i class="fas fa-home"></i> Início</a></li>
+      <li><a href="#sobre" class="menu-link"><i class="fas fa-user"></i> Sobre</a></li>
+      <li><a href="#projetos" class="menu-link"><i class="fas fa-code"></i> Projetos</a></li>
+      <li><a href="#contato" class="menu-link"><i class="fas fa-envelope"></i> Contato</a></li>
+    </ul>
+  </nav>
+
+  <!-- Seção Início -->
+  <section id="inicio" class="cabecalho">
+    <img src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" 
+         alt="Desenvolvedor" 
+         class="foto-perfil">
+    <h1><span class="destaque">Seu Nome</span></h1>
+    <p class="cabecalho-sub-titulo">
+      Desenvolvedor Front-End especializado em criar interfaces modernas, responsivas e acessíveis 
+      com tecnologias web modernas.
+    </p>
+    <div class="redes-sociais">
+      <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+      <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+      <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+    </div>
+  </section>
+
+  <!-- Seção Sobre -->
+  <section id="sobre" class="secao">
+    <h2 class="secao-titulo">Sobre Mim</h2>
+    <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+      <p style="margin-bottom: 20px; color: #475569; line-height: 1.7;">
+        Sou um desenvolvedor front-end apaixonado por criar experiências digitais intuitivas e eficientes. 
+        Com formação em Análise e Desenvolvimento de Sistemas e 3 anos de experiência no mercado, 
+        transformo designs complexos em código limpo e acessível.
+      </p>
+      <p style="color: #475569; line-height: 1.7;">
+        Minha abordagem combina atenção aos detalhes visuais com foco na performance e usabilidade, 
+        garantindo que cada projeto não apenas impressione visualmente, mas também ofereça uma 
+        experiência fluida em qualquer dispositivo.
+      </p>
+    </div>
+  </section>
+
+  <!-- Seção Projetos -->
+  <section id="projetos" class="secao">
+    <h2 class="secao-titulo">Projetos Recentes</h2>
+    <div class="projetos-grid">
+      <!-- Projeto 1 -->
+      <div class="projeto-card">
+        <div class="projeto-imagem">
+          <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="E-commerce">
+          <div class="projeto-overlay">
+            <a href="#" class="projeto-link"><i class="fas fa-external-link-alt"></i></a>
+            <a href="#" class="projeto-link"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="projeto-conteudo">
+          <h3>Loja Virtual Moderna</h3>
+          <p>Plataforma de e-commerce com carrinho dinâmico, checkout seguro e integração com pagamentos.</p>
+        </div>
+      </div>
+
+      <!-- Projeto 2 -->
+      <div class="projeto-card">
+        <div class="projeto-imagem">
+          <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="App Delivery">
+          <div class="projeto-overlay">
+            <a href="#" class="projeto-link"><i class="fas fa-external-link-alt"></i></a>
+            <a href="#" class="projeto-link"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="projeto-conteudo">
+          <h3>Aplicativo de Delivery</h3>
+          <p>Sistema completo para restaurantes com rastreamento em tempo real e notificações push.</p>
+        </div>
+      </div>
+
+      <!-- Projeto 3 -->
+      <div class="projeto-card">
+        <div class="projeto-imagem">
+          <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Rede Social">
+          <div class="projeto-overlay">
+            <a href="#" class="projeto-link"><i class="fas fa-external-link-alt"></i></a>
+            <a href="#" class="projeto-link"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <div class="projeto-conteudo">
+          <h3>Plataforma Social</h3>
+          <p>Rede social focada em compartilhamento de conteúdo profissional com sistema de conexões.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Contato -->
+  <section id="contato" class="secao">
+    <h2 class="secao-titulo">Vamos Conversar</h2>
+    <form class="contato-form" onsubmit="enviarEmail(event)">
+      <div class="form-group">
+        <input type="text" id="nome" placeholder="Seu Nome" required>
+      </div>
+      <div class="form-group">
+        <input type="email" id="email" placeholder="Seu E-mail" required>
+      </div>
+      <div class="form-group">
+        <textarea id="mensagem" placeholder="Sua Mensagem" required></textarea>
+      </div>
+      <button type="submit" class="btn-enviar">Enviar Mensagem <i class="fas fa-paper-plane"></i></button>
+    </form>
+  </section>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>&copy; 2023 Portfólio Profissional. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Navegação suave
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+        
+        // Atualizar menu ativo
+        document.querySelectorAll('.menu-link').forEach(link => {
+          link.classList.remove('ativo');
+        });
+        this.classList.add('ativo');
+      });
+    });
+
+    // Formulário de contato (simulado)
+    function enviarEmail(event) {
+      event.preventDefault();
+      const nome = document.getElementById('nome').value;
+      const email = document.getElementById('email').value;
+      const mensagem = document.getElementById('mensagem').value;
+      
+      // Simular envio (substitua por código real de envio)
+      alert(`Obrigado, ${nome}! Sua mensagem foi enviada com sucesso. Entrarei em contato em breve no e-mail ${email}.`);
+      
+      // Limpar formulário
+      event.target.reset();
+    }
+
+    // Ativar menu conforme scroll
+    window.addEventListener('scroll', function() {
+      const sections = document.querySelectorAll('section');
+      let current = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= sectionTop - 200) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      document.querySelectorAll('.menu-link').forEach(link => {
+        link.classList.remove('ativo');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('ativo');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
